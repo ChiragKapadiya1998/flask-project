@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Users List{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 600px;">
+    <h2>Registered Users</h2>
+    <p class="subtitle">A list of all users currently in the system.</p>
+    
+    {% if users %}
+    <div style="margin-top: 1.5rem; text-align: left;">
+        {% for user in users %}
+        <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid var(--glass-border); border-radius: 10px; padding: 1rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; transition: transform 0.2s ease;">
+            <div>
+                <strong style="color: var(--text-main); font-size: 1.1rem;">{{ user.name }}</strong>
+                <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.25rem;">
+                    {{ user.email }}
+                </div>
+            </div>
+            <div style="background: rgba(59, 130, 246, 0.2); color: var(--primary-color); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">
+                ID: {{ user.id }}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div style="padding: 2rem; background: rgba(15, 23, 42, 0.4); border-radius: 10px; margin-top: 2rem; border: 1px dashed var(--glass-border);">
+        <p style="color: var(--text-muted); margin: 0;">No users have registered yet.</p>
+    </div>
+    {% endif %}
+    
+    <div style="margin-top: 2rem;">
+        <a href="{{ url_for('register') }}" class="btn">Register New User</a>
+    </div>
+</div>
+
+<style>
+    /* Add a small hover effect to the user cards */
+    .container > div > div:hover {
+        transform: translateY(-2px);
+        background: rgba(30, 41, 59, 0.8) !important;
+    }
+</style>
+{% endblock %}

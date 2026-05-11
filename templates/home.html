@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="container home-container">
+    <h1>Welcome to NexusApp</h1>
+    <p class="subtitle">Experience the next generation of web applications with our ultra-fast and stunning platform.</p>
+    
+    <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;">
+        <a href="{{ url_for('login') }}" class="btn" style="width: auto; padding: 0.75rem 2rem;">Get Started</a>
+        <a href="{{ url_for('register') }}" class="btn btn-secondary" style="width: auto; padding: 0.75rem 2rem; margin-top: 0;">Create Account</a>
+    </div>
+</div>
+{% endblock %}
